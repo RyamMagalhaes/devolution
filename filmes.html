@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Secure System</title>
+<style>
+    body {
+        background-color: black;
+        color: #00ff00;
+        font-family: "Courier New", monospace;
+        font-size: 18px;
+        padding: 20px;
+    }
+    .cursor {
+        display: inline-block;
+        width: 10px;
+        background-color: #00ff00;
+        animation: blink 1s infinite;
+    }
+    @keyframes blink {
+        0% { opacity: 1; }
+        50% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<span class="cursor"></span>
+
+<script>
+const lines = [
+"█▓▒░ SISTEMA SECURE-OS v4.9 ░▒▓█",
+"Conexão estabelecida...",
+"IP localizado ✔",
+"Dispositivo detectado: Samsung Galaxy",
+"Proprietária: Vitória",
+"",
+"🔎 VARREDURA EM ANDAMENTO...",
+"",
+"Bateria média detectada: 54%",
+"Tempo em redes sociais hoje: 7h 12min",
+"Nível de fofoca acumulado: 99%",
+"",
+"📂 Acessando galeria...",
+"ERRO CRÍTICO:",
+"Selfies em excesso detectadas 😂",
+"",
+"📊 RESULTADO FINAL:",
+"Usuária oficialmente MUITO GENTE BOA 😎",
+"E me devendo um lanche 🍔",
+"",
+"Encerrando invasão...",
+"3...",
+"2...",
+"1...",
+"",
+"Brincadeira 😂 relaxa!"
+];
+
+const terminal = document.getElementById("terminal");
+let lineIndex = 0;
+
+function typeLine() {
+    if (lineIndex < lines.length) {
+        const p = document.createElement("div");
+        p.textContent = lines[lineIndex];
+        terminal.appendChild(p);
+        lineIndex++;
+        setTimeout(typeLine, 900);
+    }
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
